@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="de" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AniSter – Anime Opening Quiz</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- html5-qrcode für Kamera-Scanner -->
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            obsidian: {
+              950: '#07080d',
+              900: '#0e111a',
+              800: '#161b29',
+            },
+            neon: {
+              cyan: '#00f0ff',
+              pink: '#ff2e93',
+              purple: '#a855f7',
+              amber: '#ffb800',
+              green: '#22c55e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #07080d;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(0, 240, 255, 0.10) 0%, transparent 38%),
+        radial-gradient(circle at 88% 15%, rgba(255, 46, 147, 0.11) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(168, 85, 247, 0.09) 0%, transparent 45%);
+      background-attachment: fixed;
+      color: #f8fafc;
+      min-height: 100vh;
+    }
+
+    .glass {
+      background: rgba(14, 17, 26, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .neon-glow-cyan {
+      box-shadow: 0 0 24px rgba(0, 240, 255, 0.16);
+    }
+
+    .neon-glow-pink {
+      box-shadow: 0 0 24px rgba(255, 46, 147, 0.18);
+    }
+
+    /* 3D Flip Card */
+    .flip-scene {
+      perspective: 1200px;
+    }
+    .flip-card {
+      position: relative;
+      width: 100%;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-back {
+      position: absolute;
+      inset: 0;
+      transform: rotateY(180deg);
+    }
+
+    /* Vinyl Animation */
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-spin {
+      animation: spinVinyl 4s linear infinite;
+    }
+
+    /* Timeline Scrollbar */
+    .timeline-scroll::-webkit-scrollbar {
+      height: 8px;
+    }
+    .timeline-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 9999px;
+    }
+    .timeline-scroll::-webkit-scrollbar-thumb {
+      background: linear-gradient(90deg, #ff2e93, #00f0ff);
+      border-radius: 9999px;
+    }
+
+    /* Print Layout */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-pair {
+        page-break-inside: avoid;
+        break-inside: avoid;
+        border: 2px solid #0f172a !important;
+        margin-bottom: 12px;
+      }
+      .print-face {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .print-face * {
+        color: #0f172a !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-neon-pink selection:text-white">
+
+  <!-- Toast Benachrichtigungen -->
+  <div id="toast-container" class="no-print fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+  <!-- Header -->
+  <header class="no-print sticky top-0 z-40 glass border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <button id="brand-home-btn" type="button" class="flex items-center gap-3 text-left focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-neon-cyan via-neon-purple to-neon-pink flex items-center justify-center shadow-lg">
+          <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-display text-xl sm:text-2xl font-extrabold tracking-tight leading-none bg-gradient-to-r from-white via-cyan-200 to-pink-300 bg-clip-text text-transparent">
+            AniSter
+          </h1>
+          <p class="text-[10px] uppercase tracking-[0.22em] text-slate-400 font-semibold">Anime Opening Quiz</p>
+        </div>
+      </button>
+
+      <nav class="flex items-center gap-1.5 bg-obsidian-950/80 p-1 rounded-xl border border-white/10 w-full sm:w-auto justify-center">
+        <button id="nav-play" type="button" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 bg-gradient-to-r from-neon-pink to-neon-purple text-white shadow">
+          <span>🎮</span><span>Spielen</span>
+        </button>
+        <button id="nav-print" type="button" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-white/5">
+          <span>🖨️</span><span>Karten drucken</span>
+        </button>
+        <button id="nav-scanner" type="button" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-white/5">
+          <span>📷</span><span>Handy-Scanner</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- =====================================================
+         TAB 1: SPIELEN
+         ===================================================== -->
+    <section id="tab-play" class="space-y-6">
+
+      <!-- 1A: Startbildschirm -->
+      <div id="setup-view" class="max-w-3xl mx-auto glass rounded-3xl p-6 sm:p-8 neon-glow-cyan space-y-6">
+        <div class="text-center space-y-2">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-neon-cyan/15 text-neon-cyan border border-neon-cyan/30">
+            <span id="total-songs-badge">0</span> kuratierte Anime-Openings
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white">Bereit fürs Anime-Hitster?</h2>
+          <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto">
+            Hör dir die spoilerfreie Hörprobe direkt im Vinyl-Player an, rate das Erscheinungsjahr und baue deine chronologische Timeline!
+          </p>
+        </div>
+
+        <!-- Audio-Test Button -->
+        <div class="bg-obsidian-950/70 border border-white/10 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="text-center sm:text-left">
+            <p class="text-sm font-bold text-white">🔊 Schneller Audio-Test</p>
+            <p id="audio-test-status" class="text-xs text-slate-400">Prüfe kurz, ob dein Browser Sound abspielen darf.</p>
+          </div>
+          <button id="audio-test-btn" type="button" class="px-4 py-2.5 rounded-xl bg-neon-cyan/15 hover:bg-neon-cyan/25 border border-neon-cyan/40 text-neon-cyan font-bold text-xs uppercase tracking-wider transition shrink-0">
+            Test-Ton abspielen
+          </button>
+        </div>
+
+        <!-- Kategorien -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-bold uppercase tracking-wider text-slate-300">Kategorie wählen</label>
+            <span class="text-xs text-slate-400">Im Deck: <strong id="setup-deck-count" class="text-neon-cyan">0</strong> Songs</span>
+          </div>
+          <div id="category-buttons" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+            <button type="button" data-cat="all" class="cat-btn py-3 px-2 rounded-2xl border border-neon-cyan bg-neon-cyan/15 text-white font-bold text-xs transition text-center">
+              <div class="text-base mb-0.5">🌐</div>Alle
+            </button>
+            <button type="button" data-cat="klassiker" class="cat-btn py-3 px-2 rounded-2xl border border-white/10 bg-obsidian-950/70 text-slate-300 hover:text-white font-bold text-xs transition text-center">
+              <div class="text-base mb-0.5">📼</div>Klassiker
+            </button>
+            <button type="button" data-cat="modern" class="cat-btn py-3 px-2 rounded-2xl border border-white/10 bg-obsidian-950/70 text-slate-300 hover:text-white font-bold text-xs transition text-center">
+              <div class="text-base mb-0.5">⚡</div>Modern/Hype
+            </button>
+            <button type="button" data-cat="aktuell" class="cat-btn py-3 px-2 rounded-2xl border border-white/10 bg-obsidian-950/70 text-slate-300 hover:text-white font-bold text-xs transition text-center">
+              <div class="text-base mb-0.5">🔥</div>Aktuell
+            </button>
+            <button type="button" data-cat="nische" class="cat-btn py-3 px-2 rounded-2xl border border-white/10 bg-obsidian-950/70 text-slate-300 hover:text-white font-bold text-xs transition text-center">
+              <div class="text-base mb-0.5">💎</div>Nische
+            </button>
+          </div>
+        </div>
+
+        <!-- Spieleranzahl & Ziel -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="space-y-1.5">
+            <label for="player-count" class="text-xs font-bold uppercase tracking-wider text-slate-300">Spieleranzahl</label>
+            <select id="player-count" class="w-full rounded-xl bg-obsidian-950 border border-white/15 px-4 py-3 text-white font-semibold focus:outline-none focus:border-neon-cyan">
+              <option value="1">1 Spieler (Solo)</option>
+              <option value="2" selected>2 Spieler</option>
+              <option value="3">3 Spieler</option>
+              <option value="4">4 Spieler</option>
+              <option value="5">5 Spieler</option>
+              <option value="6">6 Spieler</option>
+            </select>
+          </div>
+          <div class="space-y-1.5">
+            <label for="target-cards" class="text-xs font-bold uppercase tracking-wider text-slate-300">Ziel (Karten zum Sieg)</label>
+            <select id="target-cards" class="w-full rounded-xl bg-obsidian-950 border border-white/15 px-4 py-3 text-white font-semibold focus:outline-none focus:border-neon-pink">
+              <option value="5">5 Karten (Schnell)</option>
+              <option value="8">8 Karten (Standard)</option>
+              <option value="10" selected>10 Karten (Hitster)</option>
+              <option value="12">12 Karten (Profi)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Spielernamen -->
+        <div class="space-y-2">
+          <label class="text-xs font-bold uppercase tracking-wider text-slate-300">Spielernamen</label>
+          <div id="player-names-container" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <!-- Großer Start-Button -->
+        <button id="start-game-btn" type="button" class="w-full py-4 rounded-2xl font-display font-extrabold text-lg uppercase tracking-wider bg-gradient-to-r from-neon-pink via-neon-purple to-neon-cyan text-white shadow-xl neon-glow-pink hover:scale-[1.01] active:scale-[0.99] transition-transform cursor-pointer">
+          🚀 Spiel starten
+        </button>
+      </div>
+
+      <!-- 1B: Aktive Spielansicht -->
+      <div id="game-view" class="hidden space-y-6">
+        <!-- Scoreboard -->
+        <div class="glass rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-white/10 text-xs font-bold uppercase text-slate-200">
+              Runde <span id="round-counter" class="text-neon-cyan">1</span>
+            </span>
+            <span class="px-3 py-1 rounded-full bg-neon-pink/15 border border-neon-pink/40 text-xs font-bold uppercase text-pink-200">
+              Ziel: <span id="goal-display">10</span> Karten
+            </span>
+            <span class="px-3 py-1 rounded-full bg-white/5 text-xs text-slate-400">
+              Stapel: <strong id="deck-remaining" class="text-white">0</strong>
+            </span>
+            <button id="restart-game-btn" type="button" class="px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 text-xs text-slate-300 font-semibold transition">
+              ↺ Neu
+            </button>
+          </div>
+          <div id="scoreboard" class="flex flex-wrap items-center gap-2"></div>
+        </div>
+
+        <!-- Hauptbereich: Links Vinyl-Flip-Card, Rechts Timeline -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- Mystery Vinyl Player & Flip Card -->
+          <div class="lg:col-span-5">
+            <div class="flip-scene">
+              <div id="active-flip-card" class="flip-card">
+
+                <!-- Vorderseite (Spoiler-frei) -->
+                <div class="flip-face glass rounded-3xl p-5 sm:p-6 border-2 border-neon-pink/40 neon-glow-pink text-center space-y-4">
+                  <div class="flex items-center justify-between gap-2">
+                    <span id="card-category-badge" class="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase bg-neon-cyan/15 text-neon-cyan border border-neon-cyan/30">
+                      Kategorie
+                    </span>
+                    <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase bg-neon-green/15 text-neon-green border border-neon-green/30">
+                      🔒 Spoiler-Schutz
+                    </span>
+                  </div>
+
+                  <!-- Vinyl Disc -->
+                  <div class="py-2 flex flex-col items-center">
+                    <div id="mystery-vinyl" class="w-40 h-40 rounded-full bg-gradient-to-br from-slate-900 via-black to-slate-800 border-4 border-white/15 shadow-2xl flex items-center justify-center relative">
+                      <div class="w-32 h-32 rounded-full border border-white/10 flex items-center justify-center">
+                        <div class="w-24 h-24 rounded-full border border-white/10 flex items-center justify-center">
+                          <div class="w-16 h-16 rounded-full bg-gradient-to-br from-neon-pink via-neon-purple to-neon-cyan flex items-center justify-center">
+                            <span class="font-display font-black text-white text-xl">?</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <audio id="hidden-audio-player" preload="none" crossorigin="anonymous"></audio>
+
+                    <!-- Controls -->
+                    <div class="w-full mt-4 bg-obsidian-950/80 border border-white/10 rounded-2xl p-3.5 space-y-3">
+                      <div class="flex items-center justify-between text-[11px] font-semibold">
+                        <span id="audio-status-text" class="text-slate-300 truncate pr-2">Bereit</span>
+                        <span id="audio-time-display" class="font-mono text-neon-cyan shrink-0">0:00 / 0:30</span>
+                      </div>
+
+                      <div id="audio-progress-track" class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden cursor-pointer">
+                        <div id="audio-progress-bar" class="h-full w-0 bg-gradient-to-r from-neon-pink to-neon-cyan transition-all duration-100"></div>
+                      </div>
+
+                      <div class="flex items-center gap-3">
+                        <button id="play-pause-btn" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-neon-pink to-neon-purple text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg hover:opacity-95 transition">
+                          <span id="play-pause-icon">▶️</span>
+                          <span id="play-pause-label">Abspielen</span>
+                        </button>
+                        <div class="flex items-center gap-1.5 w-24">
+                          <span class="text-xs">🔊</span>
+                          <input id="audio-volume" type="range" min="0" max="1" step="0.05" value="0.8" class="w-full accent-neon-cyan cursor-pointer" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <p class="text-[11px] text-slate-400">
+                    Karten-ID: <span id="active-card-id" class="font-mono text-neon-cyan font-bold">#--</span>
+                  </p>
+
+                  <!-- Fallback & QR Buttons -->
+                  <div class="grid grid-cols-3 gap-2">
+                    <a id="active-spotify-link" href="#" target="_blank" rel="noopener noreferrer" class="col-span-2 py-2.5 rounded-xl bg-white/5 hover:bg-neon-green hover:text-black text-slate-200 border border-white/15 font-semibold text-xs flex items-center justify-center gap-1.5 transition">
+                      <span>🎵</span><span>Spotify öffnen</span>
+                    </a>
+                    <button id="show-qr-btn" type="button" class="py-2.5 rounded-xl bg-white/5 hover:bg-white/15 text-slate-200 border border-white/15 font-semibold text-xs transition">
+                      📱 QR
+                    </button>
+                  </div>
+                  <button id="skip-song-btn" type="button" class="w-full py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white text-xs font-semibold transition">
+                    ⏭️ Anderen Song ziehen
+                  </button>
+                </div>
+
+                <!-- Rückseite (Auflösung) -->
+                <div id="active-card-back" class="flip-face flip-back glass rounded-3xl p-6 border-2 border-neon-green flex flex-col justify-between text-center">
+                  <div class="flex items-center justify-between">
+                    <span id="reveal-status-badge" class="px-3 py-1 rounded-full text-xs font-extrabold uppercase bg-neon-green/20 text-neon-green border border-neon-green/40">✅ Richtig!</span>
+                    <span id="reveal-category-badge" class="text-xs font-bold text-slate-300">Kategorie</span>
+                  </div>
+
+                  <div class="space-y-2 my-4">
+                    <div id="reveal-year" class="font-display text-6xl font-black text-neon-cyan">2024</div>
+                    <h3 id="reveal-anime" class="font-display text-2xl font-extrabold text-white leading-tight">Anime</h3>
+                    <p id="reveal-title" class="text-base font-semibold text-pink-300">Songtitel</p>
+                    <p id="reveal-artist" class="text-sm text-slate-400">Interpret</p>
+                  </div>
+
+                  <div class="space-y-2.5">
+                    <button id="bonus-btn" type="button" class="w-full py-2.5 rounded-xl bg-neon-amber/20 hover:bg-neon-amber/30 border border-neon-amber/50 text-neon-amber font-bold text-xs uppercase tracking-wider transition">
+                      ⭐ +1 Bonus-Token (Titel/Anime erraten)
+                    </button>
+                    <button id="next-turn-btn" type="button" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-neon-cyan to-neon-purple text-white font-display font-extrabold uppercase tracking-wider shadow-lg hover:opacity-95 transition">
+                      Nächster Zug →
+                    </button>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- Timeline Bereich -->
+          <div class="lg:col-span-7">
+            <div class="glass rounded-3xl p-5 sm:p-6 space-y-4">
+              <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <div>
+                  <p class="text-[11px] uppercase tracking-widest text-slate-400 font-semibold">Aktueller Zug</p>
+                  <h2 id="active-player-name" class="font-display text-2xl sm:text-3xl font-extrabold text-white">Spieler 1</h2>
+                </div>
+                <div class="text-right">
+                  <p class="text-[11px] text-slate-400">Timeline</p>
+                  <p id="active-player-progress" class="font-display text-2xl font-extrabold text-neon-cyan">1 / 10</p>
+                </div>
+              </div>
+
+              <p id="placement-instruction" class="text-sm text-slate-300 bg-obsidian-950/70 border border-white/10 rounded-xl px-4 py-2.5">
+                Klicke auf <strong class="text-neon-pink">+ Hier</strong>, um den Song chronologisch in deine Timeline einzuordnen.
+              </p>
+
+              <div class="timeline-scroll overflow-x-auto pb-4 pt-2">
+                <div id="timeline-container" class="flex items-stretch gap-2.5 min-w-max px-1"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1C: Gewinner -->
+      <div id="winner-view" class="hidden max-w-xl mx-auto glass rounded-3xl p-8 text-center space-y-5 neon-glow-pink">
+        <div class="text-6xl">🏆</div>
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-neon-amber">Champion</p>
+          <h2 id="winner-name" class="font-display text-4xl font-extrabold text-white">Spieler 1</h2>
+          <p id="winner-stats" class="text-slate-300 text-sm mt-1"></p>
+        </div>
+        <div id="final-standings" class="bg-obsidian-950/70 rounded-2xl p-4 space-y-2 border border-white/10 text-left"></div>
+        <button id="play-again-btn" type="button" class="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-neon-pink to-neon-cyan text-white font-display font-extrabold uppercase tracking-wider shadow-lg">
+          Nochmal spielen
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         TAB 2: KARTEN DRUCKEN
+         ===================================================== -->
+    <section id="tab-print" class="hidden space-y-6">
+      <div class="no-print glass rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="font-display text-2xl font-extrabold text-white">Karten drucken / PDF</h2>
+          <p class="text-xs sm:text-sm text-slate-300">Vorderseite (QR-Code <code class="text-neon-cyan">anister:&lt;id&gt;</code>) &amp; Rückseite (Lösung).</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <select id="print-category-filter" class="rounded-xl bg-obsidian-950 border border-white/15 px-3.5 py-2.5 text-sm font-semibold text-white">
+            <option value="all">Alle Kategorien</option>
+            <option value="klassiker">Klassiker</option>
+            <option value="modern">Modern / Hype</option>
+            <option value="aktuell">Aktuell</option>
+            <option value="nische">Nische</option>
+          </select>
+          <button id="print-now-btn" type="button" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-neon-cyan to-neon-purple text-white font-bold text-sm shadow-lg">
+            🖨️ Drucken / PDF
+          </button>
+        </div>
+      </div>
+      <div id="print-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- =====================================================
+         TAB 3: HANDY-SCANNER
+         ===================================================== -->
+    <section id="tab-scanner" class="hidden max-w-2xl mx-auto">
+      <div class="glass rounded-3xl p-6 sm:p-8 text-center space-y-5 neon-glow-cyan">
+        <div class="space-y-1.5">
+          <h2 class="font-display text-3xl font-extrabold text-white">Handy-Scanner</h2>
+          <p class="text-sm text-slate-300">Scanne eine AniSter-Karte mit der Kamera oder gib die ID direkt ein.</p>
+        </div>
+
+        <div id="qr-reader" class="w-full max-w-sm mx-auto rounded-2xl overflow-hidden border border-white/15 bg-obsidian-950 min-h-[240px] flex items-center justify-center p-4">
+          <p class="text-slate-400 text-sm">Klicke auf „Kamera starten“, um einen QR-Code zu scannen.</p>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-3">
+          <button id="start-scan-btn" type="button" class="px-6 py-3 rounded-xl bg-gradient-to-r from-neon-pink to-neon-purple text-white font-bold text-sm shadow-lg">
+            📷 Kamera starten
+          </button>
+          <button id="stop-scan-btn" type="button" class="hidden px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm border border-white/15">
+            ⏹️ Stoppen
+          </button>
+        </div>
+
+        <p id="scanner-error" class="hidden text-xs text-neon-amber bg-neon-amber/10 border border-neon-amber/30 rounded-xl p-3"></p>
+
+        <div class="border-t border-white/10 pt-5 space-y-2.5">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Manuelle Karten-ID (z. B. <code>anister:1</code> oder <code>64</code>)</p>
+          <div class="flex gap-2 max-w-sm mx-auto">
+            <input id="manual-code-input" type="text" placeholder="anister:1" class="flex-1 rounded-xl bg-obsidian-950 border border-white/15 px-3.5 py-2.5 text-sm text-white font-mono focus:outline-none focus:border-neon-cyan" />
+            <button id="manual-load-btn" type="button" class="px-4 py-2.5 rounded-xl bg-neon-cyan/20 hover:bg-neon-cyan/30 border border-neon-cyan/40 text-neon-cyan font-bold text-sm">
+              Laden
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- QR Modal -->
+  <div id="qr-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass rounded-3xl p-6 max-w-xs w-full text-center space-y-4 border border-neon-cyan/40">
+      <h3 class="font-display text-lg font-bold text-white">Karten QR-Code</h3>
+      <div class="bg-white p-3 rounded-2xl inline-block">
+        <img id="modal-qr-img" src="" alt="QR Code" class="w-48 h-48 object-contain" />
+      </div>
+      <p id="modal-qr-payload" class="text-xs font-mono text-neon-cyan font-bold"></p>
+      <button id="close-qr-modal-btn" type="button" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm">Schließen</button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DATENBANK: 105 KURATIERTE ANIME-OPENINGS
+    // =========================================================================
+    const RAW_SONGS = [
+      // KLASSIKER
+      { id: 1, title: "A Cruel Angel's Thesis", artist: "Yoko Takahashi", anime: "Neon Genesis Evangelion", year: 1995, category: "klassiker" },
+      { id: 2, title: "Tank!", artist: "Seatbelts", anime: "Cowboy Bebop", year: 1998, category: "klassiker" },
+      { id: 3, title: "Cha-La Head-Cha-La", artist: "Hironobu Kageyama", anime: "Dragon Ball Z", year: 1989, category: "klassiker" },
+      { id: 4, title: "Moonlight Densetsu", artist: "DALI", anime: "Sailor Moon", year: 1992, category: "klassiker" },
+      { id: 5, title: "Butter-Fly", artist: "Koji Wada", anime: "Digimon Adventure", year: 1999, category: "klassiker" },
+      { id: 6, title: "We Are!", artist: "Hiroshi Kitadani", anime: "One Piece", year: 1999, category: "klassiker" },
+      { id: 7, title: "The World", artist: "Nightmare", anime: "Death Note", year: 2006, category: "klassiker" },
+      { id: 8, title: "Again", artist: "YUI", anime: "Fullmetal Alchemist: Brotherhood", year: 2009, category: "klassiker" },
+      { id: 9, title: "Blue Bird", artist: "Ikimonogakari", anime: "Naruto Shippuden", year: 2008, category: "klassiker" },
+      { id: 10, title: "Mezase Pokemon Master", artist: "Rica Matsumoto", anime: "Pokémon", year: 1997, category: "klassiker" },
+      { id: 11, title: "Sorairo Days", artist: "Shoko Nakagawa", anime: "Gurren Lagann", year: 2007, category: "klassiker" },
+      { id: 12, title: "Colors", artist: "FLOW", anime: "Code Geass", year: 2006, category: "klassiker" },
+      { id: 13, title: "Hohoemi no Bakudan", artist: "Matsuko Mawatari", anime: "Yu Yu Hakusho", year: 1992, category: "klassiker" },
+      { id: 14, title: "Catch You Catch Me", artist: "Gumi", anime: "Cardcaptor Sakura", year: 1998, category: "klassiker" },
+      { id: 15, title: "Sobakasu", artist: "JUDY AND MARY", anime: "Rurouni Kenshin", year: 1996, category: "klassiker" },
+      { id: 16, title: "Change the World", artist: "V6", anime: "InuYasha", year: 2000, category: "klassiker" },
+      { id: 17, title: "Asterisk", artist: "ORANGE RANGE", anime: "Bleach", year: 2004, category: "klassiker" },
+      { id: 18, title: "Inner Universe", artist: "Origa", anime: "Ghost in the Shell: SAC", year: 2002, category: "klassiker" },
+      { id: 19, title: "Lilium", artist: "Kumiko Noma", anime: "Elfen Lied", year: 2004, category: "klassiker" },
+      { id: 20, title: "GO!!!", artist: "FLOW", anime: "Naruto", year: 2004, category: "klassiker" },
+      { id: 21, title: "Melissa", artist: "Porno Graffitti", anime: "Fullmetal Alchemist", year: 2003, category: "klassiker" },
+      { id: 22, title: "Battlecry", artist: "Nujabes", anime: "Samurai Champloo", year: 2004, category: "klassiker" },
+      { id: 23, title: "Resonance", artist: "T.M.Revolution", anime: "Soul Eater", year: 2008, category: "klassiker" },
+      { id: 24, title: "Haruka Kanata", artist: "Asian Kung-Fu Generation", anime: "Naruto", year: 2003, category: "klassiker" },
+      { id: 25, title: "Theme From Lupin III '78", artist: "Yuji Ohno", anime: "Lupin III Part 2", year: 1978, category: "klassiker" },
+      { id: 26, title: "Pegasus Fantasy", artist: "MAKE-UP", anime: "Saint Seiya", year: 1986, category: "klassiker" },
+      { id: 27, title: "Bouken Desho Desho?", artist: "Aya Hirano", anime: "Die Melancholie der Haruhi Suzumiya", year: 2006, category: "klassiker" },
+
+      // MODERN / HYPE
+      { id: 28, title: "Guren no Yumiya", artist: "Linked Horizon", anime: "Attack on Titan", year: 2013, category: "modern" },
+      { id: 29, title: "Unravel", artist: "TK from Ling tosite sigure", anime: "Tokyo Ghoul", year: 2014, category: "modern" },
+      { id: 30, title: "Gurenge", artist: "LiSA", anime: "Demon Slayer", year: 2019, category: "modern" },
+      { id: 31, title: "Kaikai Kitan", artist: "Eve", anime: "Jujutsu Kaisen", year: 2020, category: "modern" },
+      { id: 32, title: "KICK BACK", artist: "Kenshi Yonezu", anime: "Chainsaw Man", year: 2022, category: "modern" },
+      { id: 33, title: "Crossing Field", artist: "LiSA", anime: "Sword Art Online", year: 2012, category: "modern" },
+      { id: 34, title: "Hacking to the Gate", artist: "Kanako Itou", anime: "Steins;Gate", year: 2011, category: "modern" },
+      { id: 35, title: "Departure!", artist: "Masatoshi Ono", anime: "Hunter x Hunter", year: 2011, category: "modern" },
+      { id: 36, title: "The Hero!!", artist: "JAM Project", anime: "One Punch Man", year: 2015, category: "modern" },
+      { id: 37, title: "99", artist: "MOB CHOIR", anime: "Mob Psycho 100", year: 2016, category: "modern" },
+      { id: 38, title: "The Day", artist: "Porno Graffitti", anime: "My Hero Academia", year: 2016, category: "modern" },
+      { id: 39, title: "Peace Sign", artist: "Kenshi Yonezu", anime: "My Hero Academia S2", year: 2017, category: "modern" },
+      { id: 40, title: "Imagination", artist: "SPYAIR", anime: "Haikyuu!!", year: 2014, category: "modern" },
+      { id: 41, title: "Hikaru Nara", artist: "Goose house", anime: "Your Lie in April", year: 2014, category: "modern" },
+      { id: 42, title: "Aoi Shiori", artist: "Galileo Galilei", anime: "Anohana", year: 2011, category: "modern" },
+      { id: 43, title: "This Game", artist: "Konomi Suzuki", anime: "No Game No Life", year: 2014, category: "modern" },
+      { id: 44, title: "Kyouran Hey Kids!!", artist: "THE ORAL CIGARETTES", anime: "Noragami Aragoto", year: 2015, category: "modern" },
+      { id: 45, title: "Black Catcher", artist: "Vickeblanka", anime: "Black Clover", year: 2020, category: "modern" },
+      { id: 46, title: "Inferno", artist: "Mrs. GREEN APPLE", anime: "Fire Force", year: 2019, category: "modern" },
+      { id: 47, title: "Kawaki wo Ameku", artist: "Minami", anime: "Domestic Girlfriend", year: 2019, category: "modern" },
+      { id: 48, title: "Love Dramatic", artist: "Masayuki Suzuki", anime: "Kaguya-sama: Love is War", year: 2019, category: "modern" },
+      { id: 49, title: "Shinzou wo Sasageyo!", artist: "Linked Horizon", anime: "Attack on Titan S2", year: 2017, category: "modern" },
+      { id: 50, title: "The Rumbling", artist: "SiM", anime: "Attack on Titan Final", year: 2022, category: "modern" },
+      { id: 51, title: "Mixed Nuts", artist: "Official HIGE DANdism", anime: "Spy x Family", year: 2022, category: "modern" },
+      { id: 52, title: "Zankyosanka", artist: "Aimer", anime: "Demon Slayer S2", year: 2021, category: "modern" },
+      { id: 53, title: "Seishun Complex", artist: "Kessoku Band", anime: "Bocchi the Rock!", year: 2022, category: "modern" },
+      { id: 54, title: "Wild Side", artist: "ALI", anime: "Beastars", year: 2019, category: "modern" },
+      { id: 55, title: "Bloody Stream", artist: "Coda", anime: "JoJo's Bizarre Adventure", year: 2012, category: "modern" },
+      { id: 56, title: "Silhouette", artist: "KANA-BOON", anime: "Naruto Shippuden", year: 2014, category: "modern" },
+
+      // AKTUELL (2023 - 2026)
+      { id: 57, title: "Idol", artist: "YOASOBI", anime: "Oshi no Ko", year: 2023, category: "aktuell" },
+      { id: 58, title: "Yuusha", artist: "YOASOBI", anime: "Frieren: Beyond Journey's End", year: 2023, category: "aktuell" },
+      { id: 59, title: "Haru", artist: "Yorushika", anime: "Frieren: Beyond Journey's End", year: 2024, category: "aktuell" },
+      { id: 60, title: "Bling-Bang-Bang-Born", artist: "Creepy Nuts", anime: "Mashle S2", year: 2024, category: "aktuell" },
+      { id: 61, title: "Otonoke", artist: "Creepy Nuts", anime: "Dandadan", year: 2024, category: "aktuell" },
+      { id: 62, title: "SPECIALZ", artist: "King Gnu", anime: "Jujutsu Kaisen S2", year: 2023, category: "aktuell" },
+      { id: 63, title: "Ao no Sumika", artist: "Tatsuya Kitani", anime: "Jujutsu Kaisen S2", year: 2023, category: "aktuell" },
+      { id: 64, title: "LEveL", artist: "SawanoHiroyuki[nZk]:TXT", anime: "Solo Leveling", year: 2024, category: "aktuell" },
+      { id: 65, title: "ReawakeR", artist: "LiSA feat. Felix", anime: "Solo Leveling S2", year: 2025, category: "aktuell" },
+      { id: 66, title: "WORK", artist: "millennium parade", anime: "Hell's Paradise", year: 2023, category: "aktuell" },
+      { id: 67, title: "Hana ni Natte", artist: "Ryokuoushoku Shakai", anime: "The Apothecary Diaries", year: 2023, category: "aktuell" },
+      { id: 68, title: "Hyakka Ryouran", artist: "Lilas Ikuta", anime: "The Apothecary Diaries S2", year: 2025, category: "aktuell" },
+      { id: 69, title: "Abyss", artist: "YUNGBLUD", anime: "Kaiju No. 8", year: 2024, category: "aktuell" },
+      { id: 70, title: "Fatal", artist: "GEMN", anime: "Oshi no Ko S2", year: 2024, category: "aktuell" },
+      { id: 71, title: "Kizuna no Kiseki", artist: "MAN WITH A MISSION", anime: "Demon Slayer S3", year: 2023, category: "aktuell" },
+      { id: 72, title: "Mugen", artist: "MY FIRST STORY x HYDE", anime: "Demon Slayer S4", year: 2024, category: "aktuell" },
+      { id: 73, title: "Shikairo Days", artist: "Shika-bu", anime: "My Deer Friend Nokotan", year: 2024, category: "aktuell" },
+      { id: 74, title: "Sleep Walking Orchestra", artist: "BUMP OF CHICKEN", anime: "Delicious in Dungeon", year: 2024, category: "aktuell" },
+      { id: 75, title: "Hashire Sakamoto", artist: "Vaundy", anime: "Sakamoto Days", year: 2025, category: "aktuell" },
+      { id: 76, title: "BOW AND ARROW", artist: "Kenshi Yonezu", anime: "Medalist", year: 2025, category: "aktuell" },
+      { id: 77, title: "Paradox", artist: "Survive Said The Prophet", anime: "Vinland Saga S2", year: 2023, category: "aktuell" },
+      { id: 78, title: "River", artist: "Anonymouz", anime: "Vinland Saga S2", year: 2023, category: "aktuell" },
+      { id: 79, title: "AIZO", artist: "King Gnu", anime: "Jujutsu Kaisen S3", year: 2026, category: "aktuell" },
+      { id: 80, title: "Zero Ichi", artist: "Queen Bee", anime: "Undead Unluck", year: 2024, category: "aktuell" },
+
+      // NISCHE & KULT
+      { id: 81, title: "The Sore Feet Song", artist: "Ally Kerr", anime: "Mushishi", year: 2005, category: "nische" },
+      { id: 82, title: "Duvet", artist: "bôa", anime: "Serial Experiments Lain", year: 1998, category: "nische" },
+      { id: 83, title: "Kiri", artist: "MONORAL", anime: "Ergo Proxy", year: 2006, category: "nische" },
+      { id: 84, title: "Guardian Angel", artist: "Juno Reactor", anime: "Texhnolyze", year: 2003, category: "nische" },
+      { id: 85, title: "Kagen no Tsuki", artist: "Ryosuke Nakanishi", anime: "Mononoke", year: 2007, category: "nische" },
+      { id: 86, title: "Gun's & Roses", artist: "Paradise Lunch", anime: "Baccano!", year: 2007, category: "nische" },
+      { id: 87, title: "Maigo Inu to Ame no Beat", artist: "Asian Kung-Fu Generation", anime: "Tatami Galaxy", year: 2010, category: "nische" },
+      { id: 88, title: "ODDTAXI", artist: "Skirt & PUNPEE", anime: "Odd Taxi", year: 2021, category: "nische" },
+      { id: 89, title: "Shounen Shoujo", artist: "Ging Nang BOYZ", anime: "Sonny Boy", year: 2021, category: "nische" },
+      { id: 90, title: "Dream Island Obsessional Park", artist: "Susumu Hirasawa", anime: "Paranoia Agent", year: 2004, category: "nische" },
+      { id: 91, title: "Free Bird", artist: "Kow Otani", anime: "Haibane Renmei", year: 2002, category: "nische" },
+      { id: 92, title: "all the way", artist: "Mikuni Shimokawa", anime: "Kino's Journey", year: 2003, category: "nische" },
+      { id: 93, title: "Stray", artist: "Steve Conte", anime: "Wolf's Rain", year: 2003, category: "nische" },
+      { id: 94, title: "For the Love of Life", artist: "David Sylvian", anime: "Monster", year: 2004, category: "nische" },
+      { id: 95, title: "Tabi no Tochuu", artist: "Natsumi Kiyoura", anime: "Spice and Wolf", year: 2008, category: "nische" },
+      { id: 96, title: "Flyers", artist: "BRADIO", anime: "Death Parade", year: 2015, category: "nische" },
+      { id: 97, title: "Renai Circulation", artist: "Kana Hanazawa", anime: "Bakemonogatari", year: 2009, category: "nische" },
+      { id: 98, title: "Platinum Disco", artist: "Yuka Iguchi", anime: "Nisemonogatari", year: 2012, category: "nische" },
+      { id: 99, title: "Database", artist: "MAN WITH A MISSION", anime: "Log Horizon", year: 2013, category: "nische" },
+      { id: 100, title: "Kimi no Sei", artist: "the peggies", anime: "Bunny Girl Senpai", year: 2018, category: "nische" },
+      { id: 101, title: "Deal with the Devil", artist: "Tia", anime: "Kakegurui", year: 2017, category: "nische" },
+      { id: 102, title: "H.T.", artist: "Tsuneo Imahori", anime: "Trigun", year: 1998, category: "nische" },
+      { id: 103, title: "Kouga Ninpouchou", artist: "Onmyouza", anime: "Basilisk", year: 2005, category: "nische" },
+      { id: 104, title: "Cloud Age Symphony", artist: "Shuntaro Okino", anime: "Last Exile", year: 2003, category: "nische" },
+      { id: 105, title: "Lay Your Hands On Me", artist: "BOOM BOOM SATELLITES", anime: "Kiznaiver", year: 2016, category: "nische" }
+    ];
+
+    const ANIME_SONGS = RAW_SONGS.map(s => ({
+      ...s,
+      spotifySearchQuery: `${s.title} ${s.artist}`,
+      spotifyUrl: `https://open.spotify.com/search/${encodeURIComponent(s.title + ' ' + s.artist)}`
+    }));
+
+    const CATEGORY_META = {
+      klassiker: { label: "Klassiker", icon: "📼", cls: "bg-neon-amber/15 text-neon-amber border border-neon-amber/40" },
+      modern:    { label: "Modern/Hype", icon: "⚡", cls: "bg-neon-cyan/15 text-neon-cyan border border-neon-cyan/40" },
+      aktuell:   { label: "Aktuell", icon: "🔥", cls: "bg-neon-pink/15 text-neon-pink border border-neon-pink/40" },
+      nische:    { label: "Nische", icon: "💎", cls: "bg-neon-purple/15 text-neon-purple border border-neon-purple/40" }
+    };
+
+    // =========================================================================
+    // 2. ZUSTAND
+    // =========================================================================
+    let selectedCategory = 'all';
+    let html5QrScanner = null;
+    let gameState = {
+      players: [],
+      currentPlayerIdx: 0,
+      deck: [],
+      currentCard: null,
+      targetCards: 10,
+      round: 1,
+      hasPlacedThisTurn: false,
+      bonusClaimedThisTurn: false
+    };
+
+    // Hilfsfunktion: sicheres DOM-Lookup
+    const $ = (id) => document.getElementById(id);
+
+    // Toast Notification
+    function showToast(msg, type = 'info') {
+      const container = $('toast-container');
+      if (!container) return;
+      const el = document.createElement('div');
+      const palette = {
+        success: 'bg-green-600/95 border-green-300 text-white',
+        error: 'bg-rose-600/95 border-rose-300 text-white',
+        info: 'bg-obsidian-800/95 border-neon-cyan text-white'
+      };
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-xl text-sm font-semibold transition-all duration-300 ${palette[type] || palette.info}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 3000);
+    }
+
+    // QR Code URL mit Offline-SVG-Fallback
+    function getQrImageUrl(payload, size = 200) {
+      return `https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&data=${encodeURIComponent(payload)}&margin=2`;
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function formatTime(sec) {
+      if (!sec || isNaN(sec)) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    // =========================================================================
+    // 3. TAB NAVIGATION
+    // =========================================================================
+    function switchTab(tab) {
+      if (tab !== 'scanner' && html5QrScanner) {
+        stopQrScanner();
+      }
+      ['play', 'print', 'scanner'].forEach(t => {
+        const sec = $(`tab-${t}`);
+        const btn = $(`nav-${t}`);
+        if (sec) sec.classList.toggle('hidden', t !== tab);
+        if (btn) {
+          btn.className = t === tab
+            ? 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 bg-gradient-to-r from-neon-pink to-neon-purple text-white shadow'
+            : 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-white/5';
+        }
+      });
+      if (tab === 'print') renderPrintCards();
+    }
+
+    // =========================================================================
+    // 4. AUDIO-TEST (Web Audio API – funktioniert komplett offline)
+    // =========================================================================
+    function playTestTone() {
+      const status = $('audio-test-status');
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) {
+          if (status) status.textContent = 'Web Audio API wird nicht unterstützt.';
+          return;
+        }
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, ctx.currentTime); // C5
+        osc.frequency.exponentialRampToValueAtTime(783.99, ctx.currentTime + 0.25); // G5
+        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.45);
+        if (status) status.textContent = '✅ Audio funktioniert! Dein Browser erlaubt Sound.';
+        showToast('Test-Ton erfolgreich abgespielt! 🔊', 'success');
+      } catch (e) {
+        if (status) status.textContent = '⚠️ Audio wurde vom Browser blockiert.';
+        showToast('Browser blockiert Audio-Wiedergabe.', 'error');
+      }
+    }
+
+    // =========================================================================
+    // 5. SETUP
+    // =========================================================================
+    function updateDeckCount() {
+      const filtered = selectedCategory === 'all'
+        ? ANIME_SONGS
+        : ANIME_SONGS.filter(s => s.category === selectedCategory);
+      const el = $('setup-deck-count');
+      if (el) el.textContent = filtered.length;
+    }
+
+    function renderPlayerInputs() {
+      const countEl = $('player-count');
+      const container = $('player-names-container');
+      if (!countEl || !container) return;
+      const count = parseInt(countEl.value, 10) || 2;
+      container.innerHTML = '';
+      for (let i = 0; i < count; i++) {
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.id = `player-name-${i}`;
+        input.value = `Spieler ${i + 1}`;
+        input.placeholder = `Name Spieler ${i + 1}`;
+        input.className = 'w-full rounded-xl bg-obsidian-950 border border-white/15 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-neon-cyan';
+        container.appendChild(input);
+      }
+    }
+
+    function startGame() {
+      try {
+        const pool = selectedCategory === 'all'
+          ? ANIME_SONGS
+          : ANIME_SONGS.filter(s => s.category === selectedCategory);
+        const count = parseInt(($('player-count') && $('player-count').value) || '2', 10);
+        const target = parseInt(($('target-cards') && $('target-cards').value) || '10', 10);
+
+        if (pool.length < count + 1) {
+          showToast('Zu wenige Songs in dieser Kategorie!', 'error');
+          return;
+        }
+
+        const deck = shuffle(pool);
+        const players = [];
+        for (let i = 0; i < count; i++) {
+          const inp = $(`player-name-${i}`);
+          const name = (inp && inp.value.trim()) ? inp.value.trim() : `Spieler ${i + 1}`;
+          players.push({ name, timeline: [deck.pop()], bonus: 0 });
+        }
+
+        gameState = {
+          players,
+          currentPlayerIdx: 0,
+          deck,
+          currentCard: null,
+          targetCards: target,
+          round: 1,
+          hasPlacedThisTurn: false,
+          bonusClaimedThisTurn: false
+        };
+
+        $('setup-view').classList.add('hidden');
+        $('winner-view').classList.add('hidden');
+        $('game-view').classList.remove('hidden');
+
+        drawNextCard();
+        showToast('Spiel gestartet! Klicke auf Abspielen 🎧', 'success');
+      } catch (err) {
+        console.error(err);
+        showToast('Fehler beim Starten des Spiels.', 'error');
+      }
+    }
+
+    function resetToSetup() {
+      stopAndResetAudio();
+      $('game-view').classList.add('hidden');
+      $('winner-view').classList.add('hidden');
+      $('setup-view').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 6. MYSTERY VINYL PLAYER (iTunes Search API mit Timeout)
+    // =========================================================================
+    function stopAndResetAudio() {
+      const audio = $('hidden-audio-player');
+      if (audio) {
+        try { audio.pause(); } catch (e) {}
+        audio.currentTime = 0;
+        audio.removeAttribute('src');
+        audio.load();
+      }
+      if ($('mystery-vinyl')) $('mystery-vinyl').classList.remove('vinyl-spin');
+      if ($('play-pause-icon')) $('play-pause-icon').textContent = '▶️';
+      if ($('play-pause-label')) $('play-pause-label').textContent = 'Abspielen';
+      if ($('audio-progress-bar')) $('audio-progress-bar').style.width = '0%';
+      if ($('audio-time-display')) $('audio-time-display').textContent = '0:00 / 0:30';
+    }
+
+    async function loadAudioPreview(song) {
+      stopAndResetAudio();
+      const status = $('audio-status-text');
+      const audio = $('hidden-audio-player');
+      if (!audio || !status) return;
+
+      status.textContent = '🔍 Lade Hörprobe...';
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 5000);
+
+      try {
+        const term = encodeURIComponent(`${song.title} ${song.artist}`);
+        const res = await fetch(`https://itunes.apple.com/search?term=${term}&media=music&limit=1`, {
+          signal: controller.signal
+        });
+        clearTimeout(timeoutId);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+
+        if (data && Array.isArray(data.results) && data.results.length > 0 && data.results[0].previewUrl) {
+          audio.src = data.results[0].previewUrl;
+          audio.volume = parseFloat(($('audio-volume') && $('audio-volume').value) || '0.8');
+          status.textContent = '🎵 Bereit – klicke auf Abspielen!';
+        } else {
+          status.textContent = '⚠️ Keine Vorschau gefunden – nutze Spotify!';
+        }
+      } catch (err) {
+        clearTimeout(timeoutId);
+        status.textContent = '⚠️ Vorschau blockiert/offline – nutze Spotify!';
+      }
+    }
+
+    function togglePlayPause() {
+      const audio = $('hidden-audio-player');
+      if (!audio || !audio.src) {
+        showToast('Keine direkte Vorschau geladen – nutze den Spotify-Button oder ziehe einen anderen Song.', 'info');
+        return;
+      }
+      if (audio.paused) {
+        audio.play().then(() => {
+          $('mystery-vinyl').classList.add('vinyl-spin');
+          $('play-pause-icon').textContent = '⏸️';
+          $('play-pause-label').textContent = 'Pause';
+          $('audio-status-text').textContent = '🎶 Hörprobe läuft (Spoiler-frei)';
+        }).catch(() => {
+          showToast('Wiedergabe wurde vom Browser blockiert.', 'error');
+        });
+      } else {
+        audio.pause();
+        $('mystery-vinyl').classList.remove('vinyl-spin');
+        $('play-pause-icon').textContent = '▶️';
+        $('play-pause-label').textContent = 'Abspielen';
+        $('audio-status-text').textContent = '⏸️ Pausiert';
+      }
+    }
+
+    // =========================================================================
+    // 7. HITSTER GAMEPLAY
+    // =========================================================================
+    function drawNextCard() {
+      if (gameState.deck.length === 0) {
+        showWinner();
+        return;
+      }
+      gameState.currentCard = gameState.deck.pop();
+      gameState.hasPlacedThisTurn = false;
+      gameState.bonusClaimedThisTurn = false;
+      presentCurrentCard();
+    }
+
+    function loadSongById(songId) {
+      const song = ANIME_SONGS.find(s => s.id === songId);
+      if (!song) {
+        showToast(`Kein Song mit ID #${songId} gefunden!`, 'error');
+        return;
+      }
+      if (gameState.players.length === 0) {
+        const starter = ANIME_SONGS.find(s => s.id !== songId) || ANIME_SONGS[0];
+        gameState = {
+          players: [{ name: 'Spieler 1', timeline: [starter], bonus: 0 }],
+          currentPlayerIdx: 0,
+          deck: shuffle(ANIME_SONGS.filter(s => s.id !== songId && s.id !== starter.id)),
+          currentCard: song,
+          targetCards: 10,
+          round: 1,
+          hasPlacedThisTurn: false,
+          bonusClaimedThisTurn: false
+        };
+      } else {
+        gameState.currentCard = song;
+        gameState.hasPlacedThisTurn = false;
+        gameState.bonusClaimedThisTurn = false;
+      }
+      switchTab('play');
+      $('setup-view').classList.add('hidden');
+      $('winner-view').classList.add('hidden');
+      $('game-view').classList.remove('hidden');
+      presentCurrentCard();
+      showToast(`Karte #${song.id} geladen!`, 'success');
+    }
+
+    function presentCurrentCard() {
+      const card = gameState.currentCard;
+      if (!card) return;
+      const meta = CATEGORY_META[card.category] || CATEGORY_META.modern;
+
+      $('active-flip-card').classList.remove('is-flipped');
+      $('card-category-badge').textContent = `${meta.icon} ${meta.label}`;
+      $('card-category-badge').className = `px-2.5 py-1 rounded-full text-[11px] font-bold uppercase ${meta.cls}`;
+      $('active-card-id').textContent = `#${card.id}`;
+      $('active-spotify-link').href = card.spotifyUrl;
+      $('placement-instruction').innerHTML = 'Klicke auf <strong class="text-neon-pink">+ Hier</strong>, um den Song chronologisch in deine Timeline einzuordnen.';
+
+      renderScoreboard();
+      renderTimeline();
+      loadAudioPreview(card);
+    }
+
+    function renderScoreboard() {
+      $('round-counter').textContent = gameState.round;
+      $('goal-display').textContent = gameState.targetCards;
+      $('deck-remaining').textContent = gameState.deck.length;
+
+      const p = gameState.players[gameState.currentPlayerIdx];
+      $('active-player-name').textContent = p.name;
+      $('active-player-progress').textContent = `${p.timeline.length} / ${gameState.targetCards}`;
+
+      $('scoreboard').innerHTML = gameState.players.map((pl, idx) => `
+        <div class="px-3 py-1.5 rounded-xl border text-xs flex items-center gap-2 ${idx === gameState.currentPlayerIdx ? 'bg-neon-cyan/15 border-neon-cyan text-white font-bold' : 'bg-obsidian-950/70 border-white/10 text-slate-300'}">
+          <span>${pl.name}</span>
+          <span class="px-1.5 py-0.5 rounded bg-white/10 text-neon-cyan font-mono">${pl.timeline.length}</span>
+          ${pl.bonus > 0 ? `<span class="text-neon-amber">⭐${pl.bonus}</span>` : ''}
+        </div>
+      `).join('');
+    }
+
+    function renderTimeline() {
+      const container = $('timeline-container');
+      const player = gameState.players[gameState.currentPlayerIdx];
+      const sorted = [...player.timeline].sort((a, b) => a.year - b.year);
+      container.innerHTML = '';
+
+      if (!gameState.hasPlacedThisTurn) {
+        container.appendChild(createSlotBtn(0, sorted));
+      }
+
+      sorted.forEach((song, i) => {
+        const meta = CATEGORY_META[song.category] || CATEGORY_META.modern;
+        const card = document.createElement('div');
+        card.className = 'w-40 shrink-0 rounded-2xl bg-obsidian-950/90 border border-white/15 p-3.5 flex flex-col justify-between shadow-lg';
+        card.innerHTML = `
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-display text-2xl font-black text-white">${song.year}</span>
+            <span class="text-xs">${meta.icon}</span>
+          </div>
+          <div>
+            <p class="font-bold text-xs text-neon-cyan line-clamp-2">${song.anime}</p>
+            <p class="text-[11px] text-slate-200 line-clamp-1">${song.title}</p>
+            <p class="text-[10px] text-slate-400 line-clamp-1">${song.artist}</p>
+          </div>
+        `;
+        container.appendChild(card);
+        if (!gameState.hasPlacedThisTurn) {
+          container.appendChild(createSlotBtn(i + 1, sorted));
+        }
+      });
+    }
+
+    function createSlotBtn(index, sorted) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'w-16 shrink-0 rounded-2xl border-2 border-dashed border-neon-pink/50 bg-neon-pink/10 hover:bg-neon-pink/25 text-pink-200 font-bold text-[11px] flex flex-col items-center justify-center p-2 transition cursor-pointer';
+      btn.innerHTML = '<span class="text-lg leading-none">+</span><span>Hier</span>';
+      btn.addEventListener('click', () => placeCardAt(index, sorted));
+      return btn;
+    }
+
+    function placeCardAt(index, sorted) {
+      if (gameState.hasPlacedThisTurn || !gameState.currentCard) return;
+      gameState.hasPlacedThisTurn = true;
+
+      const card = gameState.currentCard;
+      const prevYear = index > 0 ? sorted[index - 1].year : -Infinity;
+      const nextYear = index < sorted.length ? sorted[index].year : Infinity;
+      const isCorrect = card.year >= prevYear && card.year <= nextYear;
+
+      const player = gameState.players[gameState.currentPlayerIdx];
+      if (isCorrect) {
+        player.timeline.push(card);
+        player.timeline.sort((a, b) => a.year - b.year);
+      }
+
+      const meta = CATEGORY_META[card.category] || CATEGORY_META.modern;
+      const back = $('active-card-back');
+      const badge = $('reveal-status-badge');
+
+      if (isCorrect) {
+        back.className = 'flip-face flip-back glass rounded-3xl p-6 border-2 border-neon-green flex flex-col justify-between text-center';
+        badge.textContent = '✅ Richtig!';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-extrabold uppercase bg-neon-green/20 text-neon-green border border-neon-green/40';
+        showToast(`Richtig! ${card.anime} (${card.year})`, 'success');
+      } else {
+        back.className = 'flip-face flip-back glass rounded-3xl p-6 border-2 border-rose-500 flex flex-col justify-between text-center';
+        badge.textContent = '❌ Falsch';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-extrabold uppercase bg-rose-500/20 text-rose-300 border border-rose-500/40';
+        showToast(`Knapp daneben – es war ${card.year}.`, 'error');
+      }
+
+      $('reveal-category-badge').textContent = `${meta.icon} ${meta.label}`;
+      $('reveal-year').textContent = card.year;
+      $('reveal-anime').textContent = card.anime;
+      $('reveal-title').textContent = card.title;
+      $('reveal-artist').textContent = card.artist;
+
+      const bonusBtn = $('bonus-btn');
+      bonusBtn.disabled = false;
+      bonusBtn.textContent = '⭐ +1 Bonus-Token (Titel/Anime erraten)';
+      bonusBtn.className = 'w-full py-2.5 rounded-xl bg-neon-amber/20 hover:bg-neon-amber/30 border border-neon-amber/50 text-neon-amber font-bold text-xs uppercase tracking-wider transition';
+
+      $('active-flip-card').classList.add('is-flipped');
+      $('placement-instruction').innerHTML = isCorrect
+        ? '<strong class="text-neon-green">Super!</strong> Karte wurde in deine Timeline gelegt.'
+        : '<strong class="text-rose-400">Falsch!</strong> Diese Karte wird abgelegt.';
+
+      renderScoreboard();
+      renderTimeline();
+    }
+
+    function claimBonus() {
+      if (gameState.bonusClaimedThisTurn) return;
+      gameState.bonusClaimedThisTurn = true;
+      gameState.players[gameState.currentPlayerIdx].bonus += 1;
+      const btn = $('bonus-btn');
+      btn.disabled = true;
+      btn.textContent = '✅ Bonus-Token vergeben';
+      btn.className = 'w-full py-2.5 rounded-xl bg-white/10 border border-white/15 text-slate-400 font-bold text-xs uppercase cursor-not-allowed';
+      renderScoreboard();
+      showToast('+1 Bonus-Token!', 'success');
+    }
+
+    function nextTurn() {
+      if (gameState.players[gameState.currentPlayerIdx].timeline.length >= gameState.targetCards) {
+        showWinner();
+        return;
+      }
+      gameState.currentPlayerIdx = (gameState.currentPlayerIdx + 1) % gameState.players.length;
+      if (gameState.currentPlayerIdx === 0) gameState.round += 1;
+      drawNextCard();
+    }
+
+    function showWinner() {
+      stopAndResetAudio();
+      $('game-view').classList.add('hidden');
+      $('winner-view').classList.remove('hidden');
+      const ranked = [...gameState.players].sort((a, b) => (b.timeline.length - a.timeline.length) || (b.bonus - a.bonus));
+      $('winner-name').textContent = ranked[0].name;
+      $('winner-stats').textContent = `${ranked[0].timeline.length} Karten & ${ranked[0].bonus} Bonus-Tokens`;
+      $('final-standings').innerHTML = ranked.map((p, i) => `
+        <div class="flex items-center justify-between px-3 py-2 rounded-xl ${i === 0 ? 'bg-neon-amber/15 border border-neon-amber/40' : 'bg-white/5'}">
+          <span class="font-bold text-sm">${i + 1}. ${p.name}</span>
+          <span class="text-xs font-semibold text-neon-cyan">${p.timeline.length} Karten • ⭐ ${p.bonus}</span>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 8. KARTEN DRUCKEN
+    // =========================================================================
+    function renderPrintCards() {
+      const filter = ($('print-category-filter') && $('print-category-filter').value) || 'all';
+      const list = filter === 'all' ? ANIME_SONGS : ANIME_SONGS.filter(s => s.category === filter);
+      $('print-cards-grid').innerHTML = list.map(song => {
+        const meta = CATEGORY_META[song.category] || CATEGORY_META.modern;
+        const payload = `anister:${song.id}`;
+        return `
+          <div class="print-pair grid grid-cols-2 rounded-2xl overflow-hidden border border-white/15">
+            <div class="print-face bg-obsidian-900 p-4 flex flex-col items-center justify-between text-center border-r border-dashed border-white/25 min-h-[180px]">
+              <span class="text-[10px] font-bold uppercase text-slate-300">${meta.icon} ${meta.label}</span>
+              <div class="bg-white p-1.5 rounded-xl my-2">
+                <img src="${getQrImageUrl(payload, 120)}" alt="QR ${payload}" class="w-24 h-24 object-contain" loading="lazy" />
+              </div>
+              <span class="text-[10px] font-mono text-slate-400">${payload}</span>
+            </div>
+            <div class="print-face bg-obsidian-950 p-4 flex flex-col items-center justify-center text-center min-h-[180px] space-y-1">
+              <div class="font-display text-4xl font-black text-neon-cyan">${song.year}</div>
+              <div class="font-bold text-sm text-white leading-tight">${song.anime}</div>
+              <div class="text-xs text-slate-300">${song.title}</div>
+              <div class="text-[11px] text-slate-400">${song.artist}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 9. QR SCANNER & MANUELLE ID
+    // =========================================================================
+    function handleCodeInput(raw) {
+      const text = (raw || '').trim();
+      const m = text.match(/^(?:anister:)?(\d+)$/i);
+      if (m) {
+        loadSongById(parseInt(m[1], 10));
+        return true;
+      }
+      return false;
+    }
+
+    function startQrScanner() {
+      const errEl = $('scanner-error');
+      errEl.classList.add('hidden');
+      if (typeof Html5Qrcode === 'undefined') {
+        errEl.textContent = 'Kamera-Bibliothek nicht geladen. Nutze die manuelle ID-Eingabe unten.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      try {
+        if (!html5QrScanner) html5QrScanner = new Html5Qrcode('qr-reader');
+        $('start-scan-btn').classList.add('hidden');
+        $('stop-scan-btn').classList.remove('hidden');
+        html5QrScanner.start(
+          { facingMode: 'environment' },
+          { fps: 10, qrbox: { width: 200, height: 200 } },
+          (decoded) => {
+            stopQrScanner();
+            if (!handleCodeInput(decoded)) {
+              showToast(`Code erkannt: ${decoded}`, 'info');
+            }
+          },
+          () => {}
+        ).catch(() => {
+          errEl.textContent = 'Kamera-Zugriff nicht möglich (z.B. in der Preview). Gib die ID unten manuell ein!';
+          errEl.classList.remove('hidden');
+          $('start-scan-btn').classList.remove('hidden');
+          $('stop-scan-btn').classList.add('hidden');
+        });
+      } catch (e) {
+        errEl.textContent = 'Scanner konnte nicht gestartet werden. Nutze die manuelle Eingabe.';
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    function stopQrScanner() {
+      if (html5QrScanner && html5QrScanner.isScanning) {
+        html5QrScanner.stop().catch(() => {}).finally(() => {
+          $('start-scan-btn').classList.remove('hidden');
+          $('stop-scan-btn').classList.add('hidden');
+        });
+      } else {
+        $('start-scan-btn').classList.remove('hidden');
+        $('stop-scan-btn').classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 10. INITIALISIERUNG (DOMContentLoaded – 100% saubere Event-Listener)
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        if ($('total-songs-badge')) $('total-songs-badge').textContent = ANIME_SONGS.length;
+        updateDeckCount();
+        renderPlayerInputs();
+
+        // Navigation
+        if ($('brand-home-btn')) $('brand-home-btn').addEventListener('click', () => switchTab('play'));
+        if ($('nav-play')) $('nav-play').addEventListener('click', () => switchTab('play'));
+        if ($('nav-print')) $('nav-print').addEventListener('click', () => switchTab('print'));
+        if ($('nav-scanner')) $('nav-scanner').addEventListener('click', () => switchTab('scanner'));
+
+        // Kategorie-Buttons
+        document.querySelectorAll('.cat-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedCategory = btn.dataset.cat || 'all';
+            document.querySelectorAll('.cat-btn').forEach(b => {
+              b.className = b === btn
+                ? 'cat-btn py-3 px-2 rounded-2xl border border-neon-cyan bg-neon-cyan/15 text-white font-bold text-xs transition text-center'
+                : 'cat-btn py-3 px-2 rounded-2xl border border-white/10 bg-obsidian-950/70 text-slate-300 hover:text-white font-bold text-xs transition text-center';
+            });
+            updateDeckCount();
+          });
+        });
+
+        // Setup Controls
+        if ($('audio-test-btn')) $('audio-test-btn').addEventListener('click', playTestTone);
+        if ($('player-count')) $('player-count').addEventListener('change', renderPlayerInputs);
+        if ($('start-game-btn')) $('start-game-btn').addEventListener('click', startGame);
+        if ($('restart-game-btn')) $('restart-game-btn').addEventListener('click', resetToSetup);
+        if ($('play-again-btn')) $('play-again-btn').addEventListener('click', resetToSetup);
+
+        // Player Controls
+        if ($('play-pause-btn')) $('play-pause-btn').addEventListener('click', togglePlayPause);
+        if ($('skip-song-btn')) $('skip-song-btn').addEventListener('click', drawNextCard);
+        if ($('bonus-btn')) $('bonus-btn').addEventListener('click', claimBonus);
+        if ($('next-turn-btn')) $('next-turn-btn').addEventListener('click', nextTurn);
+        if ($('audio-volume')) {
+          $('audio-volume').addEventListener('input', (e) => {
+            const a = $('hidden-audio-player');
+            if (a) a.volume = parseFloat(e.target.value);
+          });
+        }
+        if ($('audio-progress-track')) {
+          $('audio-progress-track').addEventListener('click', (e) => {
+            const a = $('hidden-audio-player');
+            if (!a || !a.duration) return;
+            const rect = e.currentTarget.getBoundingClientRect();
+            const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+            a.currentTime = ratio * a.duration;
+          });
+        }
+
+        const audio = $('hidden-audio-player');
+        if (audio) {
+          audio.addEventListener('timeupdate', () => {
+            const pct = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
+            if ($('audio-progress-bar')) $('audio-progress-bar').style.width = `${pct}%`;
+            if ($('audio-time-display')) $('audio-time-display').textContent = `${formatTime(audio.currentTime)} / ${formatTime(audio.duration || 30)}`;
+          });
+          audio.addEventListener('ended', () => {
+            if ($('mystery-vinyl')) $('mystery-vinyl').classList.remove('vinyl-spin');
+            if ($('play-pause-icon')) $('play-pause-icon').textContent = '🔄';
+            if ($('play-pause-label')) $('play-pause-label').textContent = 'Nochmal';
+          });
+        }
+
+        // QR Modal
+        if ($('show-qr-btn')) {
+          $('show-qr-btn').addEventListener('click', () => {
+            if (!gameState.currentCard) return;
+            const payload = `anister:${gameState.currentCard.id}`;
+            $('modal-qr-img').src = getQrImageUrl(payload, 220);
+            $('modal-qr-payload').textContent = payload;
+            $('qr-modal').classList.remove('hidden');
+          });
+        }
+        if ($('close-qr-modal-btn')) $('close-qr-modal-btn').addEventListener('click', () => $('qr-modal').classList.add('hidden'));
+        if ($('qr-modal')) {
+          $('qr-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'qr-modal') $('qr-modal').classList.add('hidden');
+          });
+        }
+
+        // Drucken
+        if ($('print-category-filter')) $('print-category-filter').addEventListener('change', renderPrintCards);
+        if ($('print-now-btn')) $('print-now-btn').addEventListener('click', () => window.print());
+
+        // Scanner
+        if ($('start-scan-btn')) $('start-scan-btn').addEventListener('click', startQrScanner);
+        if ($('stop-scan-btn')) $('stop-scan-btn').addEventListener('click', stopQrScanner);
+        if ($('manual-load-btn')) {
+          $('manual-load-btn').addEventListener('click', () => {
+            const val = $('manual-code-input').value;
+            if (!handleCodeInput(val)) {
+              showToast('Bitte gib eine gültige ID ein (z.B. anister:1 oder 64).', 'error');
+            }
+          });
+        }
+      } catch (initErr) {
+        console.error('Init error:', initErr);
+        showToast('Fehler beim Initialisieren der App.', 'error');
+      }
+    });
+  </script>
+</body>
+</html>
