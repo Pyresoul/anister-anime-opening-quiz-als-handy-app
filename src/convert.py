@@ -134,7 +134,7 @@ rep('''      } catch (initErr) {''', '''        if (/iPhone|iPad|iPod/.test(navi
         if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
       } catch (initErr) {''')
 # Hörproben vorab eingebaut: iPhones bekommen von der iTunes-Suche 403 bzw. eine musics://-Umleitung
-previews = {int(k): v['url'] for k, v in json.loads(pathlib.Path('src/previews.json').read_text()).items() if v}
+previews = {int(k): v['url'] for k, v in json.loads(pathlib.Path('src/previews.json').read_text()).items() if v and (v['score'] >= 8 or int(k) in {13, 34, 45, 49, 53, 63, 72, 73})}
 a = s.index('      status.textContent = \'🔍 Lade Hörprobe...\';'); b = s.index('    function togglePlayPause()')
 s = s[:a] + '''      const url = PREVIEWS[song.id];
       if (!url) {

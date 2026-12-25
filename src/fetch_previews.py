@@ -22,7 +22,35 @@ def search(term, country):
             if wait is None: raise
             print('  warte', wait, e, flush=True); time.sleep(wait)
 
+# Von Hand geprüft: richtiges Original trotz abweichender Schreibweise
+CHECKED = {13, 34, 45, 49, 53, 63, 72, 73}
+# Originale, die nur unter japanischem Namen zu finden sind: id -> (Titel, Interpret)
+JP = {4: ('ムーンライト伝説', 'DALI'), 5: ('Butter-Fly', '和田光司'), 19: ('Lilium', '野間久美子'),
+      27: ('冒険でしょでしょ?', '平野綾'), 44: ('狂乱 Hey Kids!!', 'THE ORAL CIGARETTES'), 47: ('カワキヲアメク', '美波'),
+      59: ('晴る', 'ヨルシカ'), 66: ('W●RK', 'millennium parade'), 67: ('花になって', '緑黄色社会'), 68: ('百花繚乱', '幾田りら')}
+
+def jnorm(t):
+    return re.sub(r'[\W_]', '', unicodedata.normalize('NFKC', t).lower())
+
+def good(sid):
+    v = out.get(str(sid))
+    return v is not None and (v['score'] >= 8 or sid in CHECKED)
+
+def jp_pass(sid):
+    title, artist = JP[sid]
+    for country in ('JP', 'US'):
+        for r in search(f'{title} {artist}', country):
+            rt, ra = jnorm(r['trackName']), jnorm(r['artistName'])
+            if r.get('previewUrl') and jnorm(title) in rt and (jnorm(artist) in ra or ra in ('dali', 'kojiwada', 'kumikonoma', 'ayahirano', 'minami', 'yorushika', 'ryokuoushokushakai', 'lilasikuta')):
+                return {'score': 8, 'url': r['previewUrl'], 'track': r['trackName'], 'artist': r['artistName']}
+
 for sid, title, artist, anime in songs:
+    if good(sid): continue
+    if sid in JP:
+        out[str(sid)] = jp_pass(sid)
+        out_file.write_text(json.dumps(out, ensure_ascii=False, indent=1))
+        print('OK ' if out[str(sid)] else 'OHNE ', sid, title, out[str(sid)] and out[str(sid)]['artist'], flush=True)
+        continue
     if str(sid) in out: continue
     best = None
     for term, country in [(f'{title} {artist}', 'US'), (f'{title} {artist}', 'JP'), (title, 'US'), (f'{title} {anime}', 'US')]:
