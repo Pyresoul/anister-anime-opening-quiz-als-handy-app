@@ -15,6 +15,7 @@ const server = http.createServer((q, r) => {
   const errors = [], external = [];
   page.on('pageerror', e => errors.push(e.message));
   await ctx.route(u => !u.href.startsWith('http://localhost:8123'), r => { external.push(r.request().url()); r.abort(); });
+  await ctx.addInitScript(() => { Math.random = () => 0; }); // feste Kartenfolge (#104 zuerst)
   await page.goto('http://localhost:8123/');
   assert.deepStrictEqual(external, [], 'Start darf nichts von außen laden');
   assert.strictEqual(await page.evaluate(() => typeof Html5Qrcode), 'function');

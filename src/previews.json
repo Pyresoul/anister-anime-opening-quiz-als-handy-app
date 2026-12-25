@@ -17,17 +17,12 @@
   "track": "Cha-La Head-Cha-La",
   "artist": "Hironobu Kageyama"
  },
- "4": {
-  "score": 4,
-  "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/f3/db/b0/f3dbb069-203c-a764-2c73-8ff6c9f3811e/mzaf_7338417810690774898.plus.aac.p.m4a",
-  "track": "Moonlight Densetsu (From Anime \"Pretty Soldier Sailor Moon\")",
-  "artist": "AIYUKI"
- },
+ "4": null,
  "5": {
-  "score": 4,
-  "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/42/73/92/427392dd-1e9c-1a0c-f1e5-f00d9fe7db1f/mzaf_4561070542267106136.plus.aac.p.m4a",
-  "track": "Butter-Fly - From THE FIRST TAKE",
-  "artist": "angela, Oishi Masayoshi, Masami Okui, TrySail & FLOW"
+  "score": 8,
+  "url": "https://audio-ssl.itunes.apple.com/itunes-assets/Music2/v4/78/51/44/785144cd-5451-984f-fa74-6a4179f66197/mzaf_5031770640080910052.plus.aac.p.m4a",
+  "track": "Butter-Fly",
+  "artist": "和田光司"
  },
  "6": {
   "score": 8,
@@ -107,12 +102,7 @@
   "track": "Inner Universe",
   "artist": "Origa"
  },
- "19": {
-  "score": 4,
-  "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/12/52/15/125215a1-5ff8-197b-3265-3df9dbbac6c4/mzaf_3501500894578689465.plus.aac.p.m4a",
-  "track": "Lilium",
-  "artist": "Chrisdiospria"
- },
+ "19": null,
  "20": {
   "score": 8,
   "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9c/64/09/9c64099b-9459-325a-7ef1-506108e8f8da/mzaf_12308580034832000273.plus.aac.p.m4a",
@@ -156,10 +146,10 @@
   "artist": "Make-Up"
  },
  "27": {
-  "score": 4,
-  "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c2/a2/f5/c2a2f5bd-aadc-37b6-c50b-dafd32a73385/mzaf_15678111952143217413.plus.aac.p.m4a",
-  "track": "Bouken Desho Desho (From \"The Melancholy of Haruhi Suzumiya\")",
-  "artist": "Kaolune"
+  "score": 8,
+  "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e1/31/5a/e1315a70-75e3-e73c-5468-558e389e5362/mzaf_15020414258088871680.plus.aac.p.m4a",
+  "track": "冒険でしょでしょ?",
+  "artist": "平野 綾"
  },
  "28": {
   "score": 8,
@@ -258,10 +248,10 @@
   "artist": "Konomi Suzuki"
  },
  "44": {
-  "score": 4,
-  "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/c8/88/f5/c888f5c1-df2d-2138-48a9-857258808436/mzaf_5818187532152470244.plus.aac.p.m4a",
-  "track": "Kyouran Hey Kids!! (From \"Noragami Aragoto\")",
-  "artist": "Kuraiinu"
+  "score": 8,
+  "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/02/da/c8/02dac8e6-70b5-fc0a-d31d-bf4cab7bc4c2/mzaf_4998254113717568575.plus.aac.p.m4a",
+  "track": "狂乱 Hey Kids!!",
+  "artist": "THE ORAL CIGARETTES"
  },
  "45": {
   "score": 4,
@@ -276,10 +266,10 @@
   "artist": "Mrs. GREEN APPLE"
  },
  "47": {
-  "score": 4,
-  "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/15/a3/14/15a3148a-50ff-de22-b0dd-ac51dfa466d5/mzaf_3109790744676129506.plus.aac.p.m4a",
-  "track": "Kawakiwoameku",
-  "artist": "ADO"
+  "score": 8,
+  "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9f/5b/42/9f5b426a-412b-7521-0675-212b1a1bf2c4/mzaf_7871027098730379402.plus.aac.p.m4a",
+  "track": "カワキヲアメク",
+  "artist": "美波"
  },
  "48": {
   "score": 8,
@@ -348,10 +338,10 @@
   "artist": "YOASOBI"
  },
  "59": {
-  "score": 4,
-  "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview124/v4/98/e9/ab/98e9abf5-6a19-f90f-4101-cd5a119d8eb8/mzaf_3464803217401658593.plus.aac.p.m4a",
-  "track": "HARU DOROBOU Original by yorushika No Guide melody",
-  "artist": "Uta-Cha-Oh"
+  "score": 8,
+  "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/67/f1/7a/67f17aa9-2909-5a14-a949-31959c1d4d80/mzaf_13425942078361372642.plus.aac.p.m4a",
+  "track": "晴る",
+  "artist": "ヨルシカ"
  },
  "60": {
   "score": 8,
@@ -389,23 +379,18 @@
   "track": "ReawakeR (feat. Felix of Stray Kids)",
   "artist": "LiSA feat. Felix of Stray Kids"
  },
- "66": {
-  "score": 4,
-  "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/63/cc/cb/63cccb43-283a-3ec1-46cc-23943f70b4bf/mzaf_10447331168631135086.plus.aac.p.m4a",
-  "track": "WORK",
-  "artist": "ꉈꀧ꒒꒒ꁄꍈꍈꀧ꒦ꉈ ꉣꅔꎡꅔꁕꁄ, Sheena Ringo & Daiki Tsuneta"
- },
+ "66": null,
  "67": {
-  "score": 4,
-  "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview112/v4/68/b0/5d/68b05d33-d7c3-41f5-5aad-9f1c6baafaba/mzaf_6970733701115383740.plus.aac.p.m4a",
-  "track": "Hana ni Natte",
-  "artist": "aLf"
+  "score": 8,
+  "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6b/2d/06/6b2d06e2-36ae-4534-c626-10c37d451617/mzaf_14645407142464550970.plus.aac.p.m4a",
+  "track": "花になって - Be a flower",
+  "artist": "緑黄色社会"
  },
  "68": {
-  "score": 4,
-  "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/72/ca/0d/72ca0d20-ef56-3216-4aa5-8696c9ecba18/mzaf_6037332413794591908.plus.aac.p.m4a",
-  "track": "Hyakka Ryouran",
-  "artist": "Yuki Hayashi"
+  "score": 8,
+  "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8e/ec/af/8eecafea-1efc-82c8-68f1-551a539d383d/mzaf_12739051613485489152.plus.aac.p.m4a",
+  "track": "百花繚乱",
+  "artist": "幾田りら"
  },
  "69": {
   "score": 8,
@@ -442,5 +427,191 @@
   "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9a/a4/f8/9aa4f872-1c4c-d476-bf4c-e0e62bbdb614/mzaf_6114943936238369164.plus.aac.p.m4a",
   "track": "Sleep Walking Orchestra",
   "artist": "BUMP OF CHICKEN"
+ },
+ "75": {
+  "score": 4,
+  "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a3/d4/8c/a3d48c43-39d2-502d-45c5-6115ca57bcf6/mzaf_14525535321391566220.plus.aac.p.m4a",
+  "track": "Hashire Sakamoto (From \"Sakamoto Days\")",
+  "artist": "Miura Jam"
+ },
+ "76": {
+  "score": 8,
+  "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/94/ec/1f/94ec1fc7-1c11-4533-26f6-8ef4a850c8de/mzaf_16063990749607158601.plus.aac.p.m4a",
+  "track": "BOW AND ARROW",
+  "artist": "Kenshi Yonezu"
+ },
+ "77": {
+  "score": 8,
+  "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b6/a4/20/b6a42082-2ae1-a502-8f00-089898be3abf/mzaf_17414851287791106436.plus.aac.p.m4a",
+  "track": "Paradox",
+  "artist": "Survive Said The Prophet"
+ },
+ "78": {
+  "score": 8,
+  "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview122/v4/c6/e5/2d/c6e52df6-1091-7053-e78f-5e2ecc052b42/mzaf_1841380229340003722.plus.aac.p.m4a",
+  "track": "River",
+  "artist": "Anonymouz"
+ },
+ "79": {
+  "score": 8,
+  "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/29/a2/1a/29a21ac0-9c04-75cc-4b46-d1ec4168c0f0/mzaf_15133126017791169575.plus.aac.p.m4a",
+  "track": "AIZO",
+  "artist": "King Gnu"
+ },
+ "80": {
+  "score": 8,
+  "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/32/fa/a9/32faa901-382c-d95f-18d3-7476f48a233e/mzaf_11953938391450263549.plus.aac.p.m4a",
+  "track": "ZERO ICHI",
+  "artist": "QUEEN BEE"
+ },
+ "81": {
+  "score": 8,
+  "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f5/51/f9/f551f981-d0ea-65d2-371d-3bd470f01263/mzaf_1359872284048108303.plus.aac.p.m4a",
+  "track": "The Sore Feet Song",
+  "artist": "Ally Kerr"
+ },
+ "82": {
+  "score": 8,
+  "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8a/f5/82/8af582c2-c361-9494-327a-d3075068d740/mzaf_17099126382276763793.plus.aac.p.m4a",
+  "track": "Duvet",
+  "artist": "bôa"
+ },
+ "83": {
+  "score": 8,
+  "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/d2/50/f9/d250f991-e4f7-875b-568d-be28aca853b6/mzaf_3108134775425532487.plus.aac.p.m4a",
+  "track": "Kiri",
+  "artist": "MONORAL"
+ },
+ "84": {
+  "score": 8,
+  "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/2f/f4/41/2ff44129-19eb-732b-cba2-017f7a91fcd3/mzaf_16645064772403564789.plus.aac.p.m4a",
+  "track": "Guardian Angel",
+  "artist": "Juno Reactor"
+ },
+ "85": {
+  "score": 4,
+  "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9d/b6/9d/9db69d68-3eff-2a5c-a6f8-f68b16fc5366/mzaf_15201250492594805355.plus.aac.p.m4a",
+  "track": "Kagen no Tsuki",
+  "artist": "Ryota Komatsu & Kosei Charlie"
+ },
+ "86": {
+  "score": 8,
+  "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/aa/be/8f/aabe8ff2-4763-5fc9-29eb-58b1d2f70c82/mzaf_10236364583718893243.plus.aac.p.m4a",
+  "track": "Gun's & Roses",
+  "artist": "Paradise Lunch"
+ },
+ "87": {
+  "score": 4,
+  "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/32/0d/83/320d839a-7c0e-afd1-90cd-0c40cc263353/mzaf_10422153062805703488.plus.aac.p.m4a",
+  "track": "A Lost Dog and Beats of the Rain",
+  "artist": "Asian Kung-Fu Generation"
+ },
+ "88": {
+  "score": 8,
+  "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8c/00/5d/8c005d0c-9739-6667-f42a-040eb53bfad0/mzaf_928997701577885272.plus.aac.p.m4a",
+  "track": "ODDTAXI",
+  "artist": "スカートとPUNPEE"
+ },
+ "89": {
+  "score": 4,
+  "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/af/7a/77/af7a77ef-38ae-3e53-e56d-71e20da388b9/mzaf_4604326758815485442.plus.aac.p.m4a",
+  "track": "Shounen Shoujo",
+  "artist": "NOIZZ."
+ },
+ "90": {
+  "score": 4,
+  "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview123/v4/d7/62/1f/d7621f78-5635-d05e-2b86-2e3b9632248f/mzaf_2725417840302311110.plus.aac.p.m4a",
+  "track": "Dream Island Obsessional Park from Paranoia Agent (feat. A. Law)",
+  "artist": "Kotoband"
+ },
+ "91": {
+  "score": 4,
+  "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/25/bb/58/25bb5849-deb7-2b1a-ab72-8199b379b212/mzaf_9601740831220848134.plus.aac.p.m4a",
+  "track": "Free Bird",
+  "artist": "Lynyrd Skynyrd"
+ },
+ "92": {
+  "score": 8,
+  "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/fc/ee/c8/fceec80b-81b5-2870-d499-99a47a4f47b1/mzaf_10577578223470505566.plus.aac.p.m4a",
+  "track": "All the Way",
+  "artist": "Mikuni Shimokawa"
+ },
+ "93": {
+  "score": 8,
+  "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/62/6b/ea/626beabb-9cb1-1cb8-656c-fc67b0275041/mzaf_13468751243468548257.plus.aac.p.m4a",
+  "track": "Stray",
+  "artist": "Steve Conte"
+ },
+ "94": {
+  "score": 4,
+  "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/58/3d/70/583d7034-f205-8c9f-b2dd-c268e7fe5fd0/mzaf_97537967019016228.plus.aac.p.m4a",
+  "track": "Forbidden Colors",
+  "artist": "David Sylvian & Ryuichi Sakamoto"
+ },
+ "95": {
+  "score": 8,
+  "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5f/f1/ef/5ff1ef1a-2781-eb7a-c73d-250bf3843afe/mzaf_13622421940204447012.plus.aac.p.m4a",
+  "track": "Tabi No Tochuu",
+  "artist": "Natsumi Kiyoura"
+ },
+ "96": {
+  "score": 8,
+  "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/44/92/e6/4492e6a7-e737-9a8b-ba37-6107d51dc37c/mzaf_940610776988081801.plus.aac.p.m4a",
+  "track": "Flyers",
+  "artist": "BRADIO"
+ },
+ "97": {
+  "score": 8,
+  "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d6/ec/c2/d6ecc268-758f-9dcd-1947-5904a100ea92/mzaf_17788436145576609307.plus.aac.p.m4a",
+  "track": "Renaicirculation (Yunomi Kawaii EDM Remix)",
+  "artist": "Kana Hanazawa"
+ },
+ "98": {
+  "score": 4,
+  "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/40/6d/7e/406d7e59-df63-be34-a60b-2def0ffec33e/mzaf_1791752621104257803.plus.aac.p.m4a",
+  "track": "Platinum Disco",
+  "artist": "MONOGATARI Series"
+ },
+ "99": {
+  "score": 8,
+  "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/94/b3/94/94b39465-82ba-9337-b476-88606b7e24f5/mzaf_13484721354896139517.plus.aac.p.m4a",
+  "track": "database (MAN WITH A \"BEST\" MISSION - Album Release Special Showcase) [Live version]",
+  "artist": "MAN WITH A MISSION"
+ },
+ "100": {
+  "score": 8,
+  "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ea/c8/d6/eac8d683-3024-54c9-43b8-20a8c730d272/mzaf_9288006778138851110.plus.aac.p.m4a",
+  "track": "Kiminosei",
+  "artist": "the peggies"
+ },
+ "101": {
+  "score": 8,
+  "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6e/73/d5/6e73d583-4650-75a2-3e81-388d90f6df03/mzaf_7312187490045777389.plus.aac.p.m4a",
+  "track": "Deal With The Devil",
+  "artist": "Tia"
+ },
+ "102": {
+  "score": 8,
+  "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/da/e9/7b/dae97b82-9269-5fd1-b831-382ca7f3b582/mzaf_14939695371880560649.plus.aac.p.m4a",
+  "track": "H.T (Destoyingangel Mix)",
+  "artist": "Tsuneo Imahori"
+ },
+ "103": {
+  "score": 4,
+  "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/c7/f1/20/c7f120b8-fd74-d412-8615-abd903016eeb/mzaf_1367145208995293271.plus.aac.p.m4a",
+  "track": "Kouga Ninpouchou",
+  "artist": "aLf"
+ },
+ "104": {
+  "score": 8,
+  "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/39/8f/b5/398fb575-acba-391c-557b-ecd3a2f91f0a/mzaf_1749268551314644785.plus.aac.p.m4a",
+  "track": "Cloud Age Symphony",
+  "artist": "Shuntaro Okino"
+ },
+ "105": {
+  "score": 8,
+  "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/fa/00/7d/fa007d49-d765-c265-f137-12573698eee9/mzaf_12973692660170900133.plus.aac.p.m4a",
+  "track": "LAY YOUR HANDS ON ME - TV Mix",
+  "artist": "Boom Boom Satellites"
  }
 }
