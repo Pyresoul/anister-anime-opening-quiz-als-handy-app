@@ -1,4 +1,4 @@
-import re, pathlib
+import json, re, pathlib
 s = pathlib.Path('src/original.html').read_text()
 def rep(old, new, count=1):
     global s
@@ -133,4 +133,24 @@ rep('''      } catch (initErr) {''', '''        if (/iPhone|iPad|iPod/.test(navi
         restoreGame();
         if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
       } catch (initErr) {''')
+# Hörproben vorab eingebaut: iPhones bekommen von der iTunes-Suche 403 bzw. eine musics://-Umleitung
+previews = {int(k): v['url'] for k, v in json.loads(pathlib.Path('src/previews.json').read_text()).items() if v}
+a = s.index('      status.textContent = \'🔍 Lade Hörprobe...\';'); b = s.index('    function togglePlayPause()')
+s = s[:a] + '''      const url = PREVIEWS[song.id];
+      if (!url) {
+        status.textContent = '⚠️ Keine Vorschau gefunden – nutze Spotify!';
+        return;
+      }
+      audio.src = url;
+      audio.volume = parseFloat(($('audio-volume') && $('audio-volume').value) || '0.8');
+      status.textContent = '🎵 Bereit – klicke auf Abspielen!';
+    }
+
+''' + s[b:]
+rep('    async function loadAudioPreview(song) {', '    function loadAudioPreview(song) {')
+rep('    const ANIME_SONGS = RAW_SONGS', '    const PREVIEWS = ' + json.dumps(previews, separators=(',', ':')) + ';\n\n    const ANIME_SONGS = RAW_SONGS')
+
+# .hidden reicht nicht: die Klasse "flex" überstimmt das Attribut
+rep("$('audio-volume').parentElement.hidden = true;", "$('audio-volume').parentElement.style.display = 'none';")
+
 pathlib.Path('app/index.html').write_text(s)

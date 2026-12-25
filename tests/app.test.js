@@ -24,6 +24,10 @@ const server = http.createServer((q, r) => {
   await page.screenshot({ path: (process.env.SHOTS || require('os').tmpdir()) + '/start.png' });
   await page.fill('#player-name-0', 'Mia');
   await page.click('#start-game-btn');
+  // iPhone: Hörprobe ohne iTunes-Suche (Apple weist iPhones dort ab)
+  assert.match(await page.getAttribute('#hidden-audio-player', 'src') || '', /^https:\/\/audio-ssl\.itunes\.apple\.com\//, 'Hörprobe eingebaut');
+  assert.ok(!external.some(u => u.includes('/search?')), 'keine Suche zur Laufzeit');
+  assert.ok(await page.locator('#audio-volume').isHidden(), 'Lautstärkeregler auf iPhone ausgeblendet');
   await page.locator('#timeline-container button').first().click();
   const snap = () => page.evaluate(() => ({ name: active_name(), id: document.querySelector('#active-card-id').textContent,
     flipped: document.querySelector('#active-flip-card').classList.contains('is-flipped'),
